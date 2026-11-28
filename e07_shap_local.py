@@ -42,7 +42,6 @@ def main():
                              "feature_value": float(z["x"][i, j]), "shap_value": float(sv[i, j])})
             fig, ax = new_fig(3.5, 2.8)
             waterfall(ax, base, sv[i], cols, float(pred[i]))
-            ax.set_title(f"Case {n}: {lab} | Store {int(z['store'][i])} Dept {int(z['dept'][i])} {z['date'][i]} | actual {y[i]:,.0f}", fontsize=7)
             save_fig(fig, f"shap_waterfall_case{n}")
         save_table(pd.DataFrame(rows), "local_shap_cases")
         log.info("E7 done: cases %s", list(zip(labels, idx)))

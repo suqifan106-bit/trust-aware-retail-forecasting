@@ -11,7 +11,7 @@ import pandas as pd
 from common import config as C
 from common.data import load_dataset, split_at_origin
 from common.io import Manifest, get_logger, save_fig, save_table
-from common.plotting import new_fig
+from common.plotting import COL_WIDTH, beeswarm, new_fig
 from common.shap_utils import global_importance, make_explainer, shap_matrix, shap_matrix_parallel
 
 
@@ -78,9 +78,10 @@ def main():
         save_fig(fig, "shap_bar")
         # beeswarm (main origin)
         import matplotlib.pyplot as plt
-        plt.figure(figsize=(4.5, 4))
-        shap.summary_plot(main_sv, main_x, max_display=15, show=False, plot_size=None)
-        fig = plt.gcf(); save_fig(fig, "shap_summary")
+        fig, ax = new_fig(COL_WIDTH, 3.4)
+        beeswarm(ax, main_sv, main_x.values, list(main_x.columns), max_display=15)
+        ax.set_xlabel("SHAP value (contribution to the forecast)")
+        save_fig(fig, "shap_summary")
         # dependence plots for top features (main origin)
         for feat in [f for f in ["Dept", "Size", "lag_1", "lag_52", "Week", "roll_mean_4"] if f in main_x.columns][:6]:
             j = list(main_x.columns).index(feat)

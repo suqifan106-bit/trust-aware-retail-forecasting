@@ -2,8 +2,8 @@
 
 Code for the paper
 
-> **A Trust-Aware Explainable Framework for Retail Sales Forecasting: Auditing Explanations and Routing Forecasts for Review**
-> Qifan Su, Siti Nurulain Mohd Rum. *IEEE Access* (preparing to submit), 2026.
+> **Auditing Explanations and Review Signals in Retail Sales Forecasting: A Rolling-Origin Empirical Evaluation**
+> Qifan Su, Siti Nurulain Mohd Rum. Manuscript under preparation, 2026.
 
 The pipeline links four things that are usually done separately in retail forecasting studies:
 
@@ -29,7 +29,7 @@ Every number and figure in the paper is produced by the scripts in this reposito
 │   ├── metrics.py              MAE, RMSE, R2, WMAE, SMAPE, MASE (per series) and pooled MASE
 │   ├── models.py               model factory and random-search spaces
 │   ├── shap_utils.py           SHAP helpers incl. row-chunked parallel TreeSHAP
-│   ├── plotting.py             figure style
+│   ├── plotting.py             figure style (Times, 8 pt, final printed size, no titles) and SHAP beeswarm
 │   └── io.py                   result folders, logging, run manifests
 ├── e00_build_data.py           E0  dataset, feature dictionary, EDA
 ├── e01_baselines.py            E1  naive-1, seasonal naive, series mean
@@ -45,6 +45,7 @@ Every number and figure in the paper is produced by the scripts in this reposito
 ├── e11_decision_review.py      E11 calibrated tiers, triggers T1-T4, T3 increment, recall at fixed budgets
 ├── e12_ablation.py             E12 feature and routing ablation tables
 ├── e13_thesis_replication.py   E13 replication of the earlier sampled configuration + naive baselines
+├── make_paper_figures.py       regenerates every data figure of the paper from saved results
 ├── run_all.sh                  runs E0-E13 in order
 ├── smoke_test.sh               5-store, small-budget end-to-end check
 ├── requirements.txt            pinned versions used for the paper
@@ -72,7 +73,12 @@ N_JOBS=8 bash smoke_test.sh            # results in results/smoke/
 
 # 2. full experiment
 N_JOBS=24 bash run_all.sh main         # results in results/main/
+
+# 3. paper figures (no refitting; reads results/main/)
+RUN_ID=main python make_paper_figures.py   # results/main/figures_paper/
 ```
+
+All figures follow the IEEE graphics guidance: a Times face at 8 pt, embedded fonts, drawn at the final printed size (3.36 in for one column, 6.9 in for the page width) and without in-figure titles, so they can be included in LaTeX without scaling.
 
 Each script can also be re-run on its own once its inputs exist, for example `RUN_ID=main python e06_shap_global.py`. Dependencies: E1 and E2 need E0's modelling table; E13 needs only the raw CSV files; E3 needs E1 and E2; E4 needs E1 and E2; E5 and E6 need E3; E7 needs E6; E8 and E10 need E2; E9 needs E2 and E6; E11 needs E3 and E6; E12 needs E2 and E11.
 
@@ -116,7 +122,6 @@ Main tables used in the paper:
 | Permutation reliance | `fidelity_permutation.csv`, `fidelity_grouped_permutation.csv`, `fidelity_deletion_auc.csv` |
 | Stability / plausibility | `stability_jaccard.csv`, `plausibility_scores.csv`, `plausibility_sign_consistency.csv` |
 | Decision review | `review_trigger_evaluation.csv`, `review_trigger_T3_increment.csv`, `review_recall_curves.csv`, `review_trigger_T1_sweep.csv`, `decision_tiers.csv` |
-| Earlier configuration | `thesis_setting_replication.csv` |
 
 ## Protocol in brief
 
@@ -140,38 +145,55 @@ Main tables used in the paper:
 
 ## Headline results
 
-These come from the paper's full run.
+These come from the paper's full run. Feature and benchmark comparisons refer to the main origin (2012-04-13) unless stated otherwise.
 
-- **Engine**: random forest, selected by CV. Main-origin WMAE is 1,367, against 1,710 for a last-week naive forecast.
-- **Tree ensembles**: within 7 % of each other across the four origins. In the holiday-season window, seasonal naive beats every learned model.
-- **Source of the gain**: sales-history features account for all of it, reducing WMAE by 25–47 % within each tree model. The indicator and holiday flags change WMAE by less than 2 %.
+- **Engine**: random forest, selected by the pre-specified CV rule. Its main-origin WMAE is 1,367, a 20 % lower WMAE than the last-week naive baseline (1,710).
+- **Tree ensembles**: their four-origin mean WMAEs differ by less than 7 %. In the holiday-season window, seasonal naive beats every learned model.
+- **Feature configurations**: history-augmented configurations reduce WMAE by 25–47 % for the tree ensembles. Adding the markdown-recorded indicators and named holiday flags changes WMAE by less than 2 %, and by at most 1.4 % when hyperparameters are held fixed.
 - **Explanation audit**:
   - Permuting the top SHAP feature raises WMAE by 963 %, against 5 % for a random feature.
-  - Within-series permutation of the history group raises WMAE by 33 %.
-  - The top-10 features are identical across 10 retraining seeds. Their Jaccard similarity across origins is 0.77.
-- **Decision review**:
-  - At a 25 % review budget, trigger-based ranking recovers 54 % of large-error forecasts, against 27 % for ranking by predicted sales.
-  - The explanation-disagreement trigger has 28 % precision, but adds little recall beyond T1.
-  - The input-anomaly trigger does not help.
+  - Permuting the history group raises WMAE by 1,253 % globally and by 33 % within series, so reliance figures depend on the perturbation scheme.
+  - Top-10 membership is unchanged under the tested resamples and 10 retraining seeds; its Jaccard similarity across origins is 0.77.
+- **Decision review** (four origins pooled):
+  - At a 25 % review budget, the combined trigger score recovers 54 % of large-error forecasts, against 27 % for ranking by predicted sales.
+  - The explanation-disagreement trigger has 28 % precision but adds little recall beyond the series-instability trigger.
+  - The input-anomaly trigger has a precision below the large-error base rate under the evaluated definition.
 
 ## Notes and limitations
 
 - SHAP values describe the fitted model, not causal demand effects.
 - Markdown variables are only provided from November 2011. Missing values are set to zero and paired with "recorded" indicators.
 - The per-series MASE is unstable for low-volume series. Both MASE variants are reported.
-- `e13_thesis_replication.py` reproduces an earlier sampled configuration. It uses an 80,000-row random sample, standardised set-A inputs and a 5-tree random forest. The script is kept for transparency.
+- `e13_thesis_replication.py` reproduces an earlier sampled configuration. It uses an 80,000-row random sample, standardised set-A inputs and a 5-tree random forest. The result is not reported in the paper; the script is kept for transparency.
 
 ## Citation
 
 ```bibtex
-@article{su2026trustaware,
+@misc{su2026trustaware,
   author  = {Su, Qifan and Mohd Rum, Siti Nurulain},
-  title   = {A Trust-Aware Explainable Framework for Retail Sales Forecasting: Auditing Explanations and Routing Forecasts for Review},
-  journal = {IEEE Access},
+  title   = {Auditing Explanations and Review Signals in Retail Sales Forecasting: A Rolling-Origin Empirical Evaluation},
   year    = {2026},
-  note    = {preparing to submit}
+  note    = {Manuscript under preparation}
 }
 ```
+
+## Supplementary experiments (E14-E18)
+
+Five further experiments re-use the frozen artefacts of a finished main run (`results/main/`): the frozen hyper-parameters, the selected engine, the decision-review rows and the calibration predictions. Run them after `run_all.sh`:
+
+```bash
+N_JOBS=24 bash run_supplementary.sh supplementary   # results in results/supplementary/
+```
+
+| Script | Content | Refits models |
+|---|---|---|
+| `e14_weekly_review.py` | Review routing under strict week-by-week budgets; a past-residual baseline; week-block bootstrap intervals for paired recall differences | no |
+| `e15_review_sensitivity.py` | Sensitivity to the large-error multiplier (2, 3, 4) and to nine pre-specified score-weight schemes | no |
+| `e16_availability.py` | Input availability: external covariates lagged one week, known-in-advance inputs only, no markdown fields, markdown-period training | yes |
+| `e17_encoding.py` | One-hot versus integer coding of the store and department identifiers | yes |
+| `e18_fixed_hparam_ablation.py` | Feature ablation with both frozen hyper-parameter sets (history-only and indicator-only comparisons) | yes |
+
+`check_supplementary.py` runs at the end and verifies that the experiments reproduce the main run (window-ranking recall curves, rolling-origin WMAE with the full feature set, and the main-origin ablation cells). Set `REF_RUN` if the main run was stored under a different name.
 
 ## License
 

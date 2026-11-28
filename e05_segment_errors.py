@@ -56,7 +56,7 @@ def main():
             for i in range(piv.shape[0]):
                 for j in range(piv.shape[1]):
                     ax.text(j, i, f"{piv.values[i, j]:,.0f}", ha="center", va="center", fontsize=5.5)
-            ax.set_title(f"WMAE by {col}")
+            ax.set_xlabel(col)
         save_fig(fig, "error_heatmap_segment")
         log.info("E5 done")
 

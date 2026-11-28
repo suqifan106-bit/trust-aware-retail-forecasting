@@ -108,7 +108,7 @@ def main():
         for mode, c in [("shap_order", "#1f4e79"), ("random_order", "#c0504d")]:
             d = curves[(curves["model"] == best) & (curves["mode"] == mode)].groupby("n_removed")["delta_WMAE_pct"].mean()
             ax.plot(d.index, d.values, marker="o", ms=3, lw=1, color=c, label=mode.replace("_", " "))
-        ax.set_xlabel("features permuted (cumulative)"); ax.set_ylabel("ΔWMAE (%)"); ax.set_title(f"Deletion curve, {C.MODEL_LABELS[best]}"); ax.legend(frameon=False)
+        ax.set_xlabel("features permuted (cumulative)"); ax.set_ylabel("ΔWMAE (%)"); ax.legend(frameon=False)
         save_fig(fig, "fidelity_deletion_curve")
         log.info("E8 done")
 

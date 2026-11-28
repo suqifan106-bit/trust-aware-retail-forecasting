@@ -54,10 +54,12 @@ def load_predictions(name):
     return pd.read_parquet(C.RESULTS_DIR / "predictions" / f"{name}.parquet")
 
 
-def save_fig(fig, name, dpi=300):
-    out = C.RESULTS_DIR / "figures"
-    fig.savefig(out / f"{name}.pdf", bbox_inches="tight")
-    fig.savefig(out / f"{name}.png", dpi=dpi, bbox_inches="tight")
+def save_fig(fig, name, dpi=600, subdir="figures"):
+    """Save at the exact figure size (no tight bbox), so that fonts print at their nominal size."""
+    out = C.RESULTS_DIR / subdir
+    out.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out / f"{name}.pdf")
+    fig.savefig(out / f"{name}.png", dpi=dpi)
     import matplotlib.pyplot as plt
     plt.close(fig)
 

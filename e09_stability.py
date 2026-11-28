@@ -70,7 +70,6 @@ def main():
         for i in range(mat.shape[0]):
             for j in range(mat.shape[1]):
                 ax.text(j, i, f"{int(mat.values[i, j])}", ha="center", va="center", fontsize=5.5, color="white")
-        ax.set_title("Feature rank across origins and seeds")
         save_fig(fig, "stability_rank_heatmap")
         log.info("E9 done")
 
