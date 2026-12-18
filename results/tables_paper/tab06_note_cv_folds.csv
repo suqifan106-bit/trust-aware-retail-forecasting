@@ -1,0 +1,4 @@
+fold,train_start,train_end,train_weeks,train_rows,validation_start,validation_end,validation_weeks,validation_rows
+1,2010-02-05,2010-07-02,22,64574,2010-07-09,2010-12-03,22,64299
+2,2010-02-05,2010-12-03,44,128873,2010-12-10,2011-05-06,22,64775
+3,2010-02-05,2011-05-06,66,193648,2011-05-13,2011-09-30,21,61716

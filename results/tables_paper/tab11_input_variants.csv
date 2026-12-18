@@ -1,0 +1,28 @@
+Model,Hyperparameters tuned on,Input variant,Oct-11,Jan-12,Apr-12,Jul-12,Mean,Mean change vs known %,Main change vs known %
+Random forest,known inputs,Known in advance (main),3211,1467,1354,1264,1824,0.0,0.0
+Random forest,known inputs,External lagged 1 week,3235,1474,1373,1264,1837,0.7,1.4
+Random forest,known inputs,Target-week external (upper bound),3234,1469,1363,1273,1835,0.6,0.7
+Random forest,full inputs,Known in advance (main),3321,1529,1363,1292,1876,0.0,0.0
+Random forest,full inputs,External lagged 1 week,3328,1528,1375,1290,1880,0.2,0.9
+Random forest,full inputs,Target-week external (upper bound),3329,1523,1367,1296,1879,0.1,0.3
+XGBoost,known inputs,Known in advance (main),2901,1450,1490,1272,1778,0.0,0.0
+XGBoost,known inputs,External lagged 1 week,2923,1492,1478,1277,1792,0.8,-0.8
+XGBoost,known inputs,Target-week external (upper bound),2880,1464,1422,1290,1764,-0.8,-4.6
+XGBoost,full inputs,Known in advance (main),2901,1450,1490,1272,1778,0.0,0.0
+XGBoost,full inputs,External lagged 1 week,2923,1492,1478,1277,1792,0.8,-0.8
+XGBoost,full inputs,Target-week external (upper bound),2880,1464,1422,1290,1764,-0.8,-4.6
+LightGBM,known inputs,Known in advance (main),2586,1357,1999,1339,1821,0.0,0.0
+LightGBM,known inputs,External lagged 1 week,2619,1449,1817,1255,1785,-1.9,-9.1
+LightGBM,known inputs,Target-week external (upper bound),2571,1358,1503,1262,1673,-8.1,-24.8
+LightGBM,full inputs,Known in advance (main),3101,1490,1628,1295,1878,0.0,0.0
+LightGBM,full inputs,External lagged 1 week,3057,1524,1572,1284,1859,-1.0,-3.4
+LightGBM,full inputs,Target-week external (upper bound),3049,1488,1459,1300,1824,-2.9,-10.4
+Ridge,known inputs,Known in advance (main),5737,2785,1960,1929,3103,0.0,0.0
+Ridge,known inputs,External lagged 1 week,5818,4428,1870,1907,3505,13.0,-4.6
+Ridge,known inputs,Target-week external (upper bound),5784,3268,2022,1902,3244,4.6,3.2
+Ridge,full inputs,Known in advance (main),5737,2785,1960,1929,3103,0.0,0.0
+Ridge,full inputs,External lagged 1 week,5818,4428,1870,1907,3505,13.0,-4.6
+Ridge,full inputs,Target-week external (upper bound),5784,3268,2022,1902,3244,4.6,3.2
+OLS,-,Known in advance (main),5764,2820,1955,1930,3117,0.0,0.0
+OLS,-,External lagged 1 week,5847,4459,1874,1913,3523,13.0,-4.1
+OLS,-,Target-week external (upper bound),5814,3294,2025,1910,3261,4.6,3.6

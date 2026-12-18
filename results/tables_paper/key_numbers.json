@@ -1,0 +1,71 @@
+{
+ "engine": "rf",
+ "engine_cv_wmae": 2479.9,
+ "main_B_rf_vs_naive1_pct": -20.8,
+ "main_B_rf_vs_snaive_pct": -29.1,
+ "main_A_rf_vs_naive1_pct": -8.7,
+ "main_B_xgb_vs_naive1_pct": -12.9,
+ "main_B_xgb_vs_snaive_pct": -22.0,
+ "main_A_xgb_vs_naive1_pct": 47.6,
+ "main_B_lgbm_vs_naive1_pct": 16.9,
+ "main_B_lgbm_vs_snaive_pct": 4.7,
+ "main_A_lgbm_vs_naive1_pct": 44.6,
+ "history_only_trees_paramsA_range": [
+  -12.7,
+  -20.0
+ ],
+ "history_only_trees_paramsB_range": [
+  -13.7,
+  -57.7
+ ],
+ "flags_only_all_models_range": [
+  -2.95,
+  3.47
+ ],
+ "flags_only_rf_max_abs": 0.28,
+ "history_only_ridge_range": [
+  -86.6,
+  -86.4
+ ],
+ "tree_mean_wmae_spread_pct": 2.6,
+ "oct11_learned_range": [
+  2586,
+  3211
+ ],
+ "abs_err_median_rf_vs_naive1": [
+  530,
+  611,
+  -13.2
+ ],
+ "abs_err_q99_rf_vs_naive1": [
+  12069,
+  16062,
+  -24.9
+ ],
+ "thanksgiving_over_nonholiday": 4.9,
+ "christmas_over_nonholiday": 1.8,
+ "rf_history_perm": {
+  "global_indep": 1267,
+  "global_joint": 1382,
+  "within_indep": 33.2,
+  "within_joint": 38.6,
+  "global_over_within_joint": 35.8
+ },
+ "base_rate_pct": {
+  "main_origin": 4.5,
+  "pooled_4_origins": 6.3,
+  "origin_2011-10-07": 11.7,
+  "origin_2012-01-06": 3.9,
+  "origin_2012-04-13": 4.5,
+  "origin_2012-07-13": 5.2
+ },
+ "t3_increment_weekly_all_27x4_range_pp": [
+  -1.5,
+  1.0
+ ],
+ "t3_increment_weekly_n_settings": 108,
+ "full_score_weekly25_range_over_weights": [
+  55.4,
+  58.4
+ ]
+}

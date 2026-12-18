@@ -1,0 +1,24 @@
+Rank,Feature,Main origin,Four-origin mean,Four-origin s.d.
+1,lag_1,12788,13056,753
+2,roll_mean_4,1618,1762,157
+3,lag_52,1570,1298,378
+4,lag_4,295,306,38
+5,lag_2,191,176,13
+6,roll_mean_12,125,144,41
+7,roll_std_4,122,139,25
+8,Dept,120,173,78
+9,Week,111,313,329
+10,is_thanksgiving,86,198,221
+11,lag_8,81,97,40
+12,Year,51,59,16
+13,Size,50,76,39
+14,is_christmas,48,115,138
+15,lag_1_available,32,34,3
+16,Store,30,37,9
+17,IsHoliday,23,25,5
+18,Month,19,33,19
+19,Type_B,4,5,3
+20,is_superbowl,4,3,1
+21,Type_A,1,2,1
+22,Type_C,1,1,0
+23,is_laborday,0,0,0

@@ -1,0 +1,6 @@
+Model,Top-10,Categories covered,Coverage of 7,Representable categories,Coverage of representable,Direction agrees
+OLS,lag_1|roll_mean_4|lag_4|roll_mean_12|lag_52|lag_2|Year|roll_std_4|Month|Week,R1|R5,2/7,R1|R2|R3|R4|R5,2/5,5/6
+Ridge,lag_1|roll_mean_4|lag_4|lag_52|roll_mean_12|lag_2|Year|roll_std_4|Month|Week,R1|R5,2/7,R1|R2|R3|R4|R5,2/5,5/6
+Random forest,lag_1|roll_mean_4|lag_52|lag_4|lag_2|roll_mean_12|roll_std_4|Dept|Week|is_thanksgiving,R1|R2|R4|R5,4/7,R1|R2|R3|R4|R5,4/5,5/6
+XGBoost,lag_1|roll_mean_4|lag_52|lag_2|lag_4|Year|Dept|roll_mean_12|Month|lag_8,R1|R2|R5,3/7,R1|R2|R3|R4|R5,3/5,5/6
+LightGBM,lag_1|roll_mean_4|lag_52|Year|lag_2|Month|lag_4|Dept|Week|lag_8,R1|R2|R5,3/7,R1|R2|R3|R4|R5,3/5,6/6

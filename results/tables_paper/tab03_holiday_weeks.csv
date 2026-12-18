@@ -1,0 +1,11 @@
+Date,holiday,rows,wmae_weight,test_window_of_origin
+2010-02-12,superbowl,2956,5,none (training only)
+2010-09-10,laborday,2937,5,none (training only)
+2010-11-26,thanksgiving,2938,5,none (training only)
+2010-12-31,christmas,2943,5,none (training only)
+2011-02-11,superbowl,2938,5,none (training only)
+2011-09-09,laborday,2958,5,none (training only)
+2011-11-25,thanksgiving,3021,5,2011-10-07
+2011-12-30,christmas,3003,5,2011-10-07
+2012-02-10,superbowl,3001,5,2012-01-06
+2012-09-07,laborday,2966,5,2012-07-13

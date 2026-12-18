@@ -1,6 +1,6 @@
-"""Helpers for the supplementary experiments (E14-E18).
+"""Helpers for the run03 supplementary experiments (E14-E18).
 
-They re-use the frozen artefacts of a finished main run (REF_RUN, default main): the frozen
+run03 re-uses the frozen artefacts of a finished reference run (REF_RUN, default run02): the frozen
 hyper-parameters, the selected engine, the decision-review rows and the calibration predictions.
 Nothing in the reference run is modified.
 """
@@ -15,8 +15,11 @@ from .data import Preprocessor, build_full_dataset
 from .metrics import all_metrics
 from .models import make_model, needs_scaling
 
-REF_RUN = os.getenv("REF_RUN", "main")
+REF_RUN = os.getenv("REF_RUN", "run02")
 REF_DIR = C.RESULTS_DIR.parent / REF_RUN
+# run04: a second, read-only reference run with the FULL input variant (run02), used for comparisons only
+ALT_REF_RUN = os.getenv("ALT_REF_RUN", "run02")
+ALT_REF_DIR = C.RESULTS_DIR.parent / ALT_REF_RUN
 
 EXT = ["Temperature", "Fuel_Price", "CPI", "Unemployment"]
 MDA = [f"MarkDown{i}" for i in range(1, 6)]
@@ -49,9 +52,35 @@ def get_dataset(log=None):
     return df
 
 
-def frozen_params(feature_set):
-    """Frozen hyper-parameters of the reference run for one tuned feature set ('A' or 'B')."""
-    best = ref_table("best_hyperparameters")
+def alt_table(name, **kw):
+    return pd.read_csv(ALT_REF_DIR / "tables" / f"{name}.csv", **kw)
+
+
+def alt_pred(name):
+    d = pd.read_parquet(ALT_REF_DIR / "predictions" / f"{name}.parquet")
+    if "Date" in d.columns:
+        d["Date"] = pd.to_datetime(d["Date"])
+    return d
+
+
+def alt_engine():
+    return json.load(open(ALT_REF_DIR / "tables" / "best_model.json"))
+
+
+def lag_external(df):
+    """Replace external covariates and markdown fields by the value of the same store seven days earlier (as in E16)."""
+    cols = EXT + MDA + MDR
+    ext = df[["Store", "Date"] + cols].drop_duplicates(["Store", "Date"]).copy()
+    ext["Date"] = ext["Date"] + pd.Timedelta(days=7)
+    out = df.drop(columns=cols).merge(ext, on=["Store", "Date"], how="left")
+    return out[df.columns]
+
+
+def frozen_params(feature_set, table=None):
+    """Frozen hyper-parameters of the reference run for one tuned feature set ('A' or 'B').
+
+    `table` optionally passes the best_hyperparameters table of another run (e.g. alt_table(...))."""
+    best = ref_table("best_hyperparameters") if table is None else table
     out = best[best["feature_set"] == feature_set].set_index("model")["params"].map(json.loads).to_dict()
     if C.SMOKE:  # keep the smoke test fast; the full run uses the frozen values unchanged
         for m in TREES:

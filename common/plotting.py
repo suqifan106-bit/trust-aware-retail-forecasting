@@ -47,13 +47,13 @@ def new_fig(w=COL_WIDTH, h=2.4, nrows=1, ncols=1, **kw):
     return plt.subplots(nrows, ncols, figsize=(w, h), **kw)
 
 
-def panel_label(ax, letter):
+def panel_label(ax, letter, x=-0.02, y=1.02):
     """(a), (b) labels in the upper-left corner, outside the axes."""
-    ax.text(-0.02, 1.02, f"({letter})", transform=ax.transAxes, ha="right", va="bottom", fontsize=FONT_SIZE)
+    ax.text(x, y, f"({letter})", transform=ax.transAxes, ha="right", va="bottom", fontsize=FONT_SIZE)
 
 
 def thousands(ax, axis="y"):
-    fmt = matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}")
+    fmt = matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.0f}")
     (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(fmt)
 
 

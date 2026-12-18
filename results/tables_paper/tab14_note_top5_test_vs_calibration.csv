@@ -1,0 +1,5 @@
+origin,test_top5,calibration_top5,calibration_rank6,overlap,Week_test,is_thanksgiving_test
+2011-10-07,lag_1|roll_mean_4|Week|lag_52|is_thanksgiving,lag_1|roll_mean_4|lag_52|lag_4|Week,Dept,4,795,529
+2012-01-06,lag_1|roll_mean_4|lag_52|lag_4|Dept,lag_1|roll_mean_4|Week|lag_52|is_thanksgiving,lag_4,3,246,100
+2012-04-13,lag_1|roll_mean_4|lag_52|lag_4|lag_2,lag_1|roll_mean_4|lag_52|lag_4|Dept,Week,4,111,86
+2012-07-13,lag_1|roll_mean_4|lag_52|lag_4|lag_2,lag_1|roll_mean_4|lag_52|lag_4|lag_2,roll_mean_12,5,99,75

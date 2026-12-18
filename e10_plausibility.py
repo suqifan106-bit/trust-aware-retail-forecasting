@@ -69,8 +69,10 @@ def main():
                         sign_rows.append({"model": name, "feature": f, "expected_sign": s, "spearman_rho": rho, "agrees": agree,
                                           "rank_in_model": int(imp.index[imp["feature"] == f][0]) + 1})
                         ok += agree; checked += 1
+            representable = sorted({CATEGORY[f] for f in x.columns if f in CATEGORY})  # categories that have at least one model input
             rows.append({"model": name, "top10": "|".join(t10), "categories_covered": "|".join(covered),
-                         "coverage_ratio": len(covered) / len(REFERENCE), "unmapped_in_top10": int("unmapped" in cats),
+                         "coverage_ratio": len(covered) / len(REFERENCE), "categories_representable": "|".join(representable),
+                         "coverage_ratio_representable": len(covered) / len(representable), "unmapped_in_top10": int("unmapped" in cats),
                          "sign_checks": checked, "sign_agreement_ratio": ok / checked if checked else np.nan})
             log.info("%s coverage=%.3f sign=%d/%d top10=%s", name, len(covered) / len(REFERENCE), ok, checked, t10)
         save_table(pd.DataFrame(rows), "plausibility_scores")

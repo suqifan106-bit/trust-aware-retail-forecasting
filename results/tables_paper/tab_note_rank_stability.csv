@@ -1,0 +1,4 @@
+source,n_repeats,jaccard_top10_mean,jaccard_top10_std,jaccard_top10_min,kendall_tau_mean,kendall_tau_std,n_pairs
+a_test_resampling,30,1.0,0.0,1.0,1.0,0.0,435
+b_retraining_seeds,10,1.0,0.0,1.0,0.98,0.01,45
+c_forecast_origins,4,0.82,0.1,0.67,0.84,0.08,6

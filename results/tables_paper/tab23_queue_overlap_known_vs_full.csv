@@ -1,0 +1,37 @@
+scope,budget,strategy,reviewed,in_both_queues,overlap_share,queue_jaccard,spearman_score,recall_known_queue_known_labels,recall_full_queue_full_labels,recall_known_queue_full_labels,recall_full_queue_known_labels
+origin_2012-04-13,0.1,Predicted sales,3844,3793,98.7,0.97,1.0,22.1,21.7,21.7,22.0
+origin_2012-04-13,0.25,Predicted sales,9609,9503,98.9,0.98,1.0,31.1,31.8,31.7,31.4
+origin_2012-04-13,0.1,T1 only (instability),3844,3752,97.6,0.95,0.99,43.6,43.7,42.4,41.6
+origin_2012-04-13,0.25,T1 only (instability),9609,9451,98.4,0.97,0.99,73.3,72.8,71.7,70.5
+origin_2012-04-13,0.1,Past residual of series,3844,3489,90.8,0.83,0.97,43.0,41.4,41.7,39.1
+origin_2012-04-13,0.25,Past residual of series,9609,8956,93.2,0.87,0.97,71.1,70.9,69.1,68.2
+origin_2012-04-13,0.1,T1+T2+T4,3844,3653,95.0,0.91,0.98,42.7,42.6,41.7,40.7
+origin_2012-04-13,0.25,T1+T2+T4,9609,9309,96.9,0.94,0.98,71.9,71.2,70.4,68.7
+origin_2012-04-13,0.1,T1+T2+T3+T4,3844,3501,91.1,0.84,0.95,41.5,41.7,40.5,39.1
+origin_2012-04-13,0.25,T1+T2+T3+T4,9609,8839,92.0,0.85,0.95,72.8,72.1,71.7,69.4
+origin_2012-04-13,0.1,T3 only (disagreement),3844,2423,63.0,0.46,0.61,18.2,18.8,19.1,18.2
+origin_2012-04-13,0.25,T3 only (disagreement),9609,7916,82.4,0.7,0.61,34.1,34.5,34.8,33.3
+pooled_4_origins,0.1,Predicted sales,15431,15208,98.6,0.97,1.0,18.2,17.8,17.7,18.2
+pooled_4_origins,0.25,Predicted sales,38578,38182,99.0,0.98,1.0,28.3,28.1,28.1,28.5
+pooled_4_origins,0.1,T1 only (instability),15431,15052,97.5,0.95,0.99,30.8,30.5,29.4,29.7
+pooled_4_origins,0.25,T1 only (instability),38578,37920,98.3,0.97,0.99,58.0,57.5,56.1,56.6
+pooled_4_origins,0.1,Past residual of series,15431,14215,92.1,0.85,0.98,33.0,32.1,31.4,31.1
+pooled_4_origins,0.25,Past residual of series,38578,36125,93.6,0.88,0.98,60.8,59.8,58.2,59.0
+pooled_4_origins,0.1,T1+T2+T4,15431,14679,95.1,0.91,0.95,30.4,30.1,29.1,29.5
+pooled_4_origins,0.25,T1+T2+T4,38578,36941,95.8,0.92,0.95,56.6,56.0,54.6,55.2
+pooled_4_origins,0.1,T1+T2+T3+T4,15431,14244,92.3,0.86,0.94,30.1,30.0,29.0,29.0
+pooled_4_origins,0.25,T1+T2+T3+T4,38578,35389,91.7,0.85,0.94,57.0,56.7,55.2,55.6
+pooled_4_origins,0.1,T3 only (disagreement),15431,9538,61.8,0.45,0.75,15.4,15.9,16.0,15.3
+pooled_4_origins,0.25,T3 only (disagreement),38578,30889,80.1,0.67,0.75,31.7,32.2,32.9,31.2
+pooled_3_origins_without_earliest,0.1,Predicted sales,11556,11420,98.8,0.98,1.0,16.2,15.4,15.2,16.4
+pooled_3_origins_without_earliest,0.25,Predicted sales,28888,28590,99.0,0.98,1.0,24.8,24.0,23.9,25.3
+pooled_3_origins_without_earliest,0.1,T1 only (instability),11556,11269,97.5,0.95,0.99,38.9,38.6,37.3,37.5
+pooled_3_origins_without_earliest,0.25,T1 only (instability),28888,28414,98.4,0.97,0.99,67.5,67.2,65.6,65.7
+pooled_3_origins_without_earliest,0.1,Past residual of series,11556,10640,92.1,0.85,0.98,40.7,39.6,38.9,38.2
+pooled_3_origins_without_earliest,0.25,Past residual of series,28888,26993,93.4,0.88,0.98,70.3,69.4,67.5,68.1
+pooled_3_origins_without_earliest,0.1,T1+T2+T4,11556,10895,94.3,0.89,0.94,38.1,37.8,36.4,36.9
+pooled_3_origins_without_earliest,0.25,T1+T2+T4,28888,27434,95.0,0.9,0.94,65.8,65.3,63.7,63.9
+pooled_3_origins_without_earliest,0.1,T1+T2+T3+T4,11556,10559,91.4,0.84,0.93,37.8,37.5,36.1,36.3
+pooled_3_origins_without_earliest,0.25,T1+T2+T3+T4,28888,26265,90.9,0.83,0.93,65.5,65.4,63.5,64.0
+pooled_3_origins_without_earliest,0.1,T3 only (disagreement),11556,6823,59.0,0.42,0.68,15.2,15.8,16.2,15.2
+pooled_3_origins_without_earliest,0.25,T3 only (disagreement),28888,22604,78.2,0.64,0.68,32.0,32.5,33.3,31.7

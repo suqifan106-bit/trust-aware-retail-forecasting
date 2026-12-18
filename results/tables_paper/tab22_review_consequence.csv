@@ -1,0 +1,37 @@
+scope,budget %,Ranking strategy,rows,tier-relative large errors: base rate %,sales-unit large errors: base rate %,"Recall, tier-relative large errors %","Recall, sales-unit large errors %","Recall, top 10% abs. errors of each week %",Share of total abs. error reviewed %,MAE reviewed / not reviewed,Mean actual sales of reviewed,Reviewed from low / normal / high tier %
+pooled_4_origins,10,Random (20-seed mean),154324,6.3,7.5,9.9,10.1,10.0,10.0,1.0,16147,25 / 50 / 25
+pooled_4_origins,10,Predicted sales,154324,6.3,7.5,18.2,48.1,47.1,37.2,5.33,70667,0 / 0 / 100
+pooled_4_origins,10,T1 only (instability),154324,6.3,7.5,30.8,19.7,18.5,17.8,1.95,22349,30 / 49 / 21
+pooled_4_origins,10,Past residual of series,154324,6.3,7.5,33.0,16.5,15.9,16.1,1.73,18291,37 / 47 / 16
+pooled_4_origins,10,Instability in sales units,154324,6.3,7.5,20.7,45.3,42.6,33.3,4.5,51310,1 / 22 / 77
+pooled_4_origins,10,Past residual in sales units,154324,6.3,7.5,21.2,47.1,44.9,35.0,4.85,53540,1 / 19 / 80
+pooled_4_origins,10,T1+T2+T4,154324,6.3,7.5,30.4,19.0,17.9,17.4,1.9,21879,31 / 48 / 21
+pooled_4_origins,10,T1+T2+T3+T4,154324,6.3,7.5,30.1,18.6,17.7,17.1,1.85,21027,31 / 49 / 20
+pooled_4_origins,10,T3 only (disagreement),154324,6.3,7.5,15.4,14.2,13.6,14.2,1.48,16809,12 / 65 / 23
+pooled_4_origins,25,Random (20-seed mean),154324,6.3,7.5,24.9,25.1,25.0,25.0,1.0,16161,25 / 50 / 25
+pooled_4_origins,25,Predicted sales,154324,6.3,7.5,28.3,81.1,80.7,63.5,5.21,46213,0 / 5 / 95
+pooled_4_origins,25,T1 only (instability),154324,6.3,7.5,58.0,44.5,42.7,40.1,2.01,21778,25 / 52 / 23
+pooled_4_origins,25,Past residual of series,154324,6.3,7.5,60.8,41.7,40.3,38.7,1.89,20386,29 / 52 / 19
+pooled_4_origins,25,Instability in sales units,154324,6.3,7.5,39.5,74.6,74.5,58.6,4.25,38924,2 / 32 / 66
+pooled_4_origins,25,Past residual in sales units,154324,6.3,7.5,39.6,77.2,77.7,60.3,4.56,40487,2 / 28 / 70
+pooled_4_origins,25,T1+T2+T4,154324,6.3,7.5,56.6,42.7,41.1,38.9,1.91,21035,28 / 50 / 23
+pooled_4_origins,25,T1+T2+T3+T4,154324,6.3,7.5,57.0,42.6,40.7,38.8,1.91,20501,26 / 53 / 22
+pooled_4_origins,25,T3 only (disagreement),154324,6.3,7.5,31.7,30.0,29.6,30.5,1.32,16255,18 / 59 / 24
+pooled_3_origins_without_earliest,10,Random (20-seed mean),115556,4.6,5.8,10.0,9.9,9.9,10.0,1.0,15663,26 / 50 / 25
+pooled_3_origins_without_earliest,10,Predicted sales,115556,4.6,5.8,16.2,54.0,46.7,34.3,4.7,68727,0 / 0 / 100
+pooled_3_origins_without_earliest,10,T1 only (instability),115556,4.6,5.8,38.9,23.6,19.6,19.2,2.13,21063,32 / 47 / 21
+pooled_3_origins_without_earliest,10,Past residual of series,115556,4.6,5.8,40.7,19.3,16.6,16.6,1.79,16969,39 / 46 / 16
+pooled_3_origins_without_earliest,10,Instability in sales units,115556,4.6,5.8,23.3,54.2,44.1,33.2,4.48,49396,2 / 22 / 76
+pooled_3_origins_without_earliest,10,Past residual in sales units,115556,4.6,5.8,22.9,56.4,46.3,34.6,4.77,51406,1 / 18 / 80
+pooled_3_origins_without_earliest,10,T1+T2+T4,115556,4.6,5.8,38.1,22.9,19.0,18.8,2.08,20703,33 / 46 / 21
+pooled_3_origins_without_earliest,10,T1+T2+T3+T4,115556,4.6,5.8,37.8,22.1,18.7,18.6,2.06,19990,32 / 48 / 20
+pooled_3_origins_without_earliest,10,T3 only (disagreement),115556,4.6,5.8,15.2,12.5,12.4,12.9,1.33,15606,12 / 69 / 19
+pooled_3_origins_without_earliest,25,Random (20-seed mean),115556,4.6,5.8,25.1,24.8,24.9,25.0,1.0,15672,26 / 50 / 25
+pooled_3_origins_without_earliest,25,Predicted sales,115556,4.6,5.8,24.8,86.6,80.6,61.4,4.78,44909,0 / 6 / 94
+pooled_3_origins_without_earliest,25,T1 only (instability),115556,4.6,5.8,67.5,50.1,43.8,40.2,2.02,20740,26 / 51 / 23
+pooled_3_origins_without_earliest,25,Past residual of series,115556,4.6,5.8,70.3,46.9,41.0,38.6,1.89,19211,30 / 51 / 19
+pooled_3_origins_without_earliest,25,Instability in sales units,115556,4.6,5.8,42.4,84.2,77.1,58.8,4.29,37922,2 / 32 / 66
+pooled_3_origins_without_earliest,25,Past residual in sales units,115556,4.6,5.8,41.8,85.6,79.4,59.8,4.46,39192,2 / 28 / 69
+pooled_3_origins_without_earliest,25,T1+T2+T4,115556,4.6,5.8,65.8,48.4,42.2,39.2,1.93,20141,28 / 50 / 22
+pooled_3_origins_without_earliest,25,T1+T2+T3+T4,115556,4.6,5.8,65.5,47.3,41.4,39.1,1.93,19505,26 / 53 / 21
+pooled_3_origins_without_earliest,25,T3 only (disagreement),115556,4.6,5.8,32.0,28.1,28.2,29.3,1.25,15492,17 / 61 / 22

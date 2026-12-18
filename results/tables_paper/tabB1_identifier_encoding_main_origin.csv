@@ -1,0 +1,15 @@
+Set,Model,Encoding,Inputs,WMAE,R2,SMAPE,CV-WMAE
+A,OLS,numeric,10,14562.1,0.095,102.6,14792.6
+A,OLS,onehot,134,8110.6,0.69,85.7,8442.0
+A,Ridge,numeric,10,14562.1,0.095,102.6,14792.6
+A,Ridge,onehot,134,8106.1,0.69,85.6,8428.8
+B,OLS,numeric,23,1954.5,0.978,57.9,3125.8
+B,OLS,onehot,147,2096.0,0.976,60.0,3313.1
+B,Ridge,numeric,23,1959.9,0.977,58.2,3035.8
+B,Ridge,onehot,147,2103.1,0.976,60.2,3265.0
+B,Random forest,numeric,23,1354.2,0.982,17.9,
+B,Random forest,onehot,147,1355.7,0.982,17.6,
+B,XGBoost,numeric,23,1489.6,0.98,24.4,
+B,XGBoost,onehot,147,1452.6,0.981,24.2,
+B,LightGBM,numeric,23,1999.1,0.966,27.6,
+B,LightGBM,onehot,147,1994.9,0.966,27.1,

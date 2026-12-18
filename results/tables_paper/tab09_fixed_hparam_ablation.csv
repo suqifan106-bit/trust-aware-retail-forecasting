@@ -1,0 +1,20 @@
+column,1,2,3,0
+Model,Random forest,XGBoost,LightGBM,Ridge
+WMAE A (set-A params),1560.3,2523.3,2472.3,14562.1
+WMAE B-h (set-A params),1560.7,2536.9,2453.7,14560.4
+WMAE A+h (set-A params),1362.8,2139.9,1977.5,1983.0
+WMAE B (set-A params),1359.0,2076.9,2046.0,1954.5
+WMAE A (set-B params),1574.1,3485.4,2612.8,14561.5
+WMAE B-h (set-B params),1575.0,3489.1,2624.4,14560.1
+WMAE A+h (set-B params),1358.0,1475.4,2010.1,1986.5
+WMAE B (set-B params),1354.2,1489.6,1999.1,1959.9
+Joint: A (A params) -> A+h (B params) %,-13.0,-41.5,-18.7,-86.4
+Joint: A (A params) -> B (B params) %,-13.2,-41.0,-19.1,-86.5
+"History: A->A+h, A params %",-12.7,-15.2,-20.0,-86.4
+"History: A->A+h, B params %",-13.7,-57.7,-23.1,-86.4
+"History: B-h->B, A params %",-12.9,-18.1,-16.6,-86.6
+"History: B-h->B, B params %",-14.0,-57.3,-23.8,-86.5
+"Flags: A->B-h, A params %",0.03,0.54,-0.75,-0.01
+"Flags: A->B-h, B params %",0.05,0.1,0.44,-0.01
+"Flags: A+h->B, A params %",-0.27,-2.95,3.47,-1.43
+"Flags: A+h->B, B params %",-0.28,0.96,-0.55,-1.33

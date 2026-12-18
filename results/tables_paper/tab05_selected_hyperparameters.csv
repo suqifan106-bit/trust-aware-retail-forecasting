@@ -1,0 +1,11 @@
+feature_set,Model,params,cv_wmae
+A,OLS,{},14792.6
+A,Ridge,"{""alpha"": 0.02084905046373986}",14792.6
+A,Random forest,"{""n_estimators"": 100, ""max_depth"": 24, ""min_samples_leaf"": 3, ""max_features"": 1.0}",2937.0
+A,XGBoost,"{""n_estimators"": 800, ""learning_rate"": 0.1, ""max_depth"": 8, ""subsample"": 0.7, ""colsample_bytree"": 0.9, ""min_child_weight"": 1}",3295.3
+A,LightGBM,"{""n_estimators"": 800, ""learning_rate"": 0.1, ""num_leaves"": 255, ""subsample"": 0.9, ""colsample_bytree"": 0.7, ""min_child_samples"": 10}",3186.9
+B,OLS,{},3125.8
+B,Ridge,"{""alpha"": 722.9897334594899}",3035.8
+B,Random forest,"{""n_estimators"": 100, ""max_depth"": 24, ""min_samples_leaf"": 5, ""max_features"": 1.0}",2479.9
+B,XGBoost,"{""n_estimators"": 200, ""learning_rate"": 0.03, ""max_depth"": 8, ""subsample"": 0.7, ""colsample_bytree"": 0.9, ""min_child_weight"": 10}",2521.7
+B,LightGBM,"{""n_estimators"": 800, ""learning_rate"": 0.03, ""num_leaves"": 255, ""subsample"": 0.9, ""colsample_bytree"": 0.9, ""min_child_samples"": 10}",2528.8

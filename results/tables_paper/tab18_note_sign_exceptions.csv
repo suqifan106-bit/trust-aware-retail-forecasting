@@ -1,0 +1,5 @@
+model,feature,expected_sign,spearman_rho,agrees,rank_in_model
+linear,roll_mean_12,1,-1.0,0,4
+ridge,roll_mean_12,1,-1.0,0,5
+rf,roll_mean_12,1,-0.32,0,6
+xgb,roll_mean_12,1,-0.39,0,8

@@ -1,0 +1,4 @@
+tier,n,mean_actual,large_error_rate_pct
+high,38761,46186.0,6.7
+low,38637,710.0,7.3
+normal,76926,8757.0,5.7

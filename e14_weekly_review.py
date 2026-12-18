@@ -142,7 +142,7 @@ def main():
         man.add(t2_invariant=bool(inv["identical_selection"].all()))
 
         # ---- figure ------------------------------------------------------------------------
-        names = [("random", "Random", "#aaaaaa", "-"), ("predicted_sales", "Predicted sales", "#e08a1e", "-"), ("hist_residual", "Past residual", "#8c564b", "-."),
+        names = [("random", "Random", "#aaaaaa", "-"), ("predicted_sales", "Predicted sales", "#e08a1e", "-"), ("hist_residual", "Historical residual", "#8c564b", "-."),
                  ("T3_only", "T3 only", "#7f5fa0", ":"), ("T1_only", "T1 only", "#4f9d69", "--"), ("T1+T2+T4", "T1+T2+T4", "#1f4e79", "-"), ("T1+T2+T3+T4", "T1+T2+T3+T4", "#c0504d", "-")]
         fig, axes = new_fig(5.45, 2.6, nrows=1, ncols=2, sharey=True)
         for ax, sc, letter in [(axes[0], "pooled_4_origins", "a"), (axes[1], f"origin_{C.MAIN_ORIGIN}", "b")]:

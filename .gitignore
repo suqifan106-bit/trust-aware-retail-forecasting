@@ -1,8 +1,10 @@
 # data (Kaggle competition files are not redistributed)
 data/raw/*.csv
 data/raw/*.zip
-# experiment outputs
-results/
+# experiment outputs (track pre-computed paper summary tables only)
+results/*
+!results/tables_paper/
+!results/tables_paper/**
 # python
 __pycache__/
 *.pyc

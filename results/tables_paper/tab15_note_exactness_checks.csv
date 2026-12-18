@@ -1,0 +1,5 @@
+check,background,rows,trees,largest_tree_nodes,max_nodes_per_piece,pieces,max_abs_diff,scale,rel_diff,tolerance,ok
+decomposed_vs_native_small_forest,interventional_bg1,40,8,4073,64,2195,0.0002484,31268.093975,7.943e-09,1e-05,True
+decomposed_vs_native_small_forest,interventional_bg1,40,8,4073,1357,40,5.527e-05,31268.093975,1.768e-09,1e-05,True
+efficiency_full_model,interventional_bg1,1000,100,46041,30000,300,0.1582,196303.975686,8.058e-07,1e-05,True
+efficiency_full_model,interventional_bg2,1000,100,46041,30000,300,0.1583,196303.975686,8.064e-07,1e-05,True

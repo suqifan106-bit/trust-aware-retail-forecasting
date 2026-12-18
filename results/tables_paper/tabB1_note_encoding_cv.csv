@@ -1,0 +1,9 @@
+feature_set,model,encoding,params,cv_wmae,tuned_here,engine_cv_wmae_reference,beats_engine_cv
+A,linear,numeric,{},14792.6,False,2479.872064,False
+A,linear,onehot,{},8442.0,False,2479.872064,False
+A,ridge,numeric,{'alpha': 0.02084905046373986},14792.6,False,2479.872064,False
+A,ridge,onehot,{'alpha': 729.8833717667807},8428.8,True,2479.872064,False
+B,linear,numeric,{},3125.8,False,2479.872064,False
+B,linear,onehot,{},3313.1,False,2479.872064,False
+B,ridge,numeric,{'alpha': 722.9897334594899},3035.8,False,2479.872064,False
+B,ridge,onehot,{'alpha': 894.8715895777293},3265.0,True,2479.872064,False

@@ -1,0 +1,7 @@
+params_from,variant,combos,beat_naive1,beat_snaive
+params_full,B_full,12,12,9
+params_full,B_known,12,12,9
+params_full,B_lagged,12,12,9
+params_known,B_full,12,12,9
+params_known,B_known,12,11,8
+params_known,B_lagged,12,11,9

@@ -1,0 +1,13 @@
+feature,mean_abs_path_dependent,rank_path_dependent,mean_abs_interventional_bg1,rank_interventional_bg1,mean_abs_interventional_bg2,rank_interventional_bg2
+lag_1,12956.0,1,12508.0,1,13574.0,1
+roll_mean_4,1719.0,2,1017.0,3,1419.0,3
+lag_52,1544.0,3,1844.0,2,1724.0,2
+lag_4,300.0,4,328.0,5,329.0,5
+lag_2,198.0,5,456.0,4,385.0,4
+roll_std_4,130.0,6,113.0,10,86.0,12
+roll_mean_12,127.0,7,160.0,7,209.0,7
+Dept,111.0,8,117.0,9,184.0,8
+Week,107.0,9,186.0,6,265.0,6
+is_thanksgiving,83.0,10,78.0,11,0.0,22
+lag_8,79.0,11,137.0,8,136.0,10
+Year,50.0,12,36.0,13,178.0,9

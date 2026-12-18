@@ -1,0 +1,2 @@
+rows,IsHoliday_rows,IsHoliday_share,named_flag_rows,rows_IsHoliday_without_named_flag,rows_named_flag_without_IsHoliday,identical,holiday_weight
+421570,29661,0.070358,29661,0,0,True,5

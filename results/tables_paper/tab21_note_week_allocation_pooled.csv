@@ -1,0 +1,9 @@
+scope,budget,strategy,weeks,weekly_review_rate_min,weekly_review_rate_median,weekly_review_rate_max,holiday_weeks,share_of_reviews_in_holiday_weeks,share_of_rows_in_holiday_weeks
+pooled_4_origins,0.1,T1_only,52,3.6,6.0,25.8,4,8.1,7.8
+pooled_4_origins,0.1,T1+T2+T4,52,2.3,4.2,82.2,4,23.6,7.8
+pooled_4_origins,0.1,T1+T2+T3+T4,52,1.9,4.0,76.7,4,25.2,7.8
+pooled_4_origins,0.1,predicted_sales,52,8.4,9.7,17.5,4,8.2,7.8
+pooled_4_origins,0.25,T1_only,52,12.6,19.2,47.6,4,7.8,7.8
+pooled_4_origins,0.25,T1+T2+T4,52,8.2,13.1,95.7,4,26.9,7.8
+pooled_4_origins,0.25,T1+T2+T3+T4,52,7.2,12.8,100.0,4,28.2,7.8
+pooled_4_origins,0.25,predicted_sales,52,20.9,24.8,37.7,4,7.8,7.8

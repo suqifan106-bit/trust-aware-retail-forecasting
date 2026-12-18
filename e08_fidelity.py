@@ -62,7 +62,7 @@ def main():
                             curve_rows.append({"model": name, "mode": mode, "repeat": r, "n_removed": i,
                                                "delta_WMAE_pct": (wmae(y, model.predict(xp), hol) - base) / base * 100})
         res = pd.DataFrame(rows); save_table(res, "fidelity_permutation")
-        # ---- grouped permutation (whole feature groups) and within-series permutation (shuffle time order
+        # ---- run02: grouped permutation (whole feature groups) and within-series permutation (shuffle time order
         # inside each Store-Dept series), which keep cross-sectional structure more realistic than global shuffling.
         grp_rows = []
         keys = test[["Store", "Dept"]].reset_index(drop=True)
@@ -70,11 +70,16 @@ def main():
             b = joblib.load(C.RESULTS_DIR / "models" / f"{name}_B_main.joblib"); model, pre = b["model"], b["pre"]
             x = pre.transform(test).reset_index(drop=True); base = wmae(y, model.predict(x), hol)
             rng = np.random.default_rng(C.SEED)
+            rng_joint = np.random.default_rng(C.SEED + 8)  # separate stream: the run02 numbers of the two independent schemes stay reproducible
             for gname, gfeats in C.FEATURE_GROUPS.items():
                 feats = [f for f in gfeats if f in x.columns]
-                d_glob, d_ser = [], []
+                if not feats:
+                    continue
+                d_glob, d_ser, d_glob_joint, d_ser_joint = [], [], [], []
                 for r in range(max(3, C.N_PERM_REPEATS // 4)):
+                    # (1) global, every column of the group shuffled with its OWN permutation (run02 definition)
                     d_glob.append((permuted_wmae(model, x, y, hol, feats, rng) - base) / base * 100)
+                    # (2) within series, every column shuffled with its OWN permutation inside each Store-Dept series (run02 definition)
                     xp = x.copy()
                     perm = keys.groupby(["Store", "Dept"]).indices
                     for f in feats:
@@ -84,9 +89,27 @@ def main():
                                 col[idx] = col[rng.permutation(idx)]
                         xp[f] = col
                     d_ser.append((wmae(y, model.predict(xp), hol) - base) / base * 100)
+                    # (3) global, ONE common row permutation for the whole group: each row receives the complete,
+                    #     internally coherent group vector of another row (any series, any week)
+                    src = rng_joint.permutation(len(x))
+                    xp = x.copy(); xp[feats] = x[feats].values[src]
+                    d_glob_joint.append((wmae(y, model.predict(xp), hol) - base) / base * 100)
+                    # (4) within series, ONE common row permutation: each row receives the complete group vector that the
+                    #     SAME series had in another test week, so relations among the group's columns stay intact and
+                    #     only the alignment between the group and the target week is broken
+                    src = np.arange(len(x))
+                    for idx in perm.values():
+                        if len(idx) > 1:
+                            src[idx] = rng_joint.permutation(idx)
+                    xp = x.copy(); xp[feats] = x[feats].values[src]
+                    d_ser_joint.append((wmae(y, model.predict(xp), hol) - base) / base * 100)
                 grp_rows.append({"model": name, "group": gname, "n_features": len(feats), "delta_global_perm_mean": np.mean(d_glob), "delta_global_perm_std": np.std(d_glob),
-                                 "delta_within_series_perm_mean": np.mean(d_ser), "delta_within_series_perm_std": np.std(d_ser)})
-                log.info("%s group %s global=%.1f%% within-series=%.1f%%", name, gname, np.mean(d_glob), np.mean(d_ser))
+                                 "delta_within_series_perm_mean": np.mean(d_ser), "delta_within_series_perm_std": np.std(d_ser),
+                                 "delta_global_joint_perm_mean": np.mean(d_glob_joint), "delta_global_joint_perm_std": np.std(d_glob_joint),
+                                 "delta_within_series_joint_perm_mean": np.mean(d_ser_joint), "delta_within_series_joint_perm_std": np.std(d_ser_joint),
+                                 "repeats": len(d_glob)})
+                log.info("%s group %s independent: global=%.1f%% within-series=%.1f%% | joint: global=%.1f%% within-series=%.1f%%", name, gname,
+                         np.mean(d_glob), np.mean(d_ser), np.mean(d_glob_joint), np.mean(d_ser_joint))
         save_table(pd.DataFrame(grp_rows), "fidelity_grouped_permutation")
         curves = pd.DataFrame(curve_rows); save_table(curves, "fidelity_deletion_curve")
         auc_rows = []

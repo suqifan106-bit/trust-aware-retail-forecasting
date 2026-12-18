@@ -1,0 +1,16 @@
+Model,Group,Features,"Global, columns shuffled independently (%)","Global, one row permutation for the group (%)","Within series, independent (%)","Within series, one row permutation (%)"
+Random forest,history,9,1267.2,1381.6,33.2,38.6
+Random forest,calendar,8,0.21,0.24,0.21,0.26
+Random forest,store,6,3.1,3.08,-0.0,-0.0
+XGBoost,history,9,1090.6,1242.8,28.1,32.7
+XGBoost,calendar,8,0.01,0.07,0.02,0.09
+XGBoost,store,6,11.28,10.65,0.0,0.0
+LightGBM,history,9,804.3,921.9,17.5,20.8
+LightGBM,calendar,8,0.5,0.86,0.55,0.93
+LightGBM,store,6,-1.36,-1.29,0.0,0.0
+Ridge,history,9,800.7,943.4,16.7,19.9
+Ridge,calendar,8,1.44,0.4,1.48,0.42
+Ridge,store,6,-1.29,-1.41,0.0,0.0
+OLS,history,9,819.2,946.5,17.1,20.1
+OLS,calendar,8,3.88,0.57,3.94,0.61
+OLS,store,6,-1.25,-1.39,0.0,0.0

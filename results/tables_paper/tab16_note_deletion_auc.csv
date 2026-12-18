@@ -1,0 +1,6 @@
+model,random_order,shap_order
+lgbm,12365.0,17146.0
+linear,11855.0,17470.0
+rf,20264.0,27550.0
+ridge,11734.0,16980.0
+xgb,17349.0,23718.0

@@ -1,10 +1,10 @@
 """E11: decision tiers and review triggers, calibrated on out-of-sample residuals, compared at equal budgets.
 
-Design:
+Design notes:
   * Tier thresholds, tier reference MAE (large-error threshold, T1 reference) come from the CALIBRATION window
     (out-of-sample predictions of a model trained before the window), not from in-sample training residuals.
   * T3 uses the global SHAP top-5 of the calibration window of the SAME origin (training-period information only).
-  * All triggers are evaluated on the same rows (every test row has SHAP values).
+  * All triggers are evaluated on the same rows (every test row has SHAP values in run02).
   * Incremental analysis: T1+T2+T4 versus T1+T2+T3+T4; recall-review-rate curves at equal review budgets for
     several routing strategies; threshold sweep for T1 multiplier and T4 variants.
   * Per-origin tables so that main-origin and pooled numbers are never mixed.
@@ -13,6 +13,9 @@ Triggers:
   T2 holiday week
   T3 explanation disagreement : locally most important |SHAP| feature not in the calibration global top-5
   T4 input anomaly : lag_1 missing, or a RECORDED markdown above the training 99th percentile of recorded markdowns
+run04 (INPUT_VARIANT=known): T4 uses the markdown records of the previous week (observable when the queue is formed);
+the target-week definition of run02 is kept as T4_targetweek_def for comparison. T3 uses the SHAP values of the
+variant's own engine, so every trigger is computed from information available at forecast issuance.
 """
 import json
 
@@ -28,6 +31,8 @@ from common.shap_utils import top_k
 
 MD = [f"MarkDown{i}" for i in range(1, 6)]
 MDR = [f"MarkDown{i}_recorded" for i in range(1, 6)]
+PMD = [f"prev_{c}" for c in MD]
+PMDR = [f"prev_{c}" for c in MDR]
 
 
 def detector_stats(sub, flag, label, extra=None):
@@ -91,11 +96,23 @@ def build_rows(origin, df, engine, t1_mult, log):
     te = te.merge(feat, on=C.KEYS, how="left")
     rec_train = train[MD].where(train[MDR].values == 1)
     p99 = rec_train.quantile(0.99).fillna(np.inf)
-    md_anom = ((te[MD] > p99.values) & (te[MDR].values == 1)).any(axis=1)
+    md_anom_target = ((te[MD] > p99.values) & (te[MDR].values == 1)).any(axis=1)
+    # run04: markdown records of the SAME store one week earlier, i.e. the latest records that exist when the review
+    # queue of the target week is formed (the target-week records used in run02 are not available at that time)
+    prev = df[["Store", "Date"] + MD + MDR].drop_duplicates(["Store", "Date"]).copy()
+    prev["Date"] = prev["Date"] + pd.Timedelta(days=7)
+    prev = prev.rename(columns={c: f"prev_{c}" for c in MD + MDR})
+    n0 = len(te); te = te.merge(prev, on=["Store", "Date"], how="left"); assert len(te) == n0
+    md_anom_prev = ((te[PMD].values > p99.values) & (te[PMDR].values == 1)).any(axis=1)
     te["T4_lag_missing"] = te["lag_1"].isna().astype(int)
-    te["T4_md_anom"] = md_anom.astype(int)
+    te["T4_md_anom_target"] = md_anom_target.astype(int)
+    te["T4_md_anom_prev"] = md_anom_prev.astype(int)
+    # the active definition follows the input variant: target-week records in the full variant (run02), previous-week records otherwise
+    te["T4_md_anom"] = te["T4_md_anom_target"] if C.INPUT_VARIANT == "full" else te["T4_md_anom_prev"]
+    te["T4_targetweek_def"] = ((te["T4_lag_missing"] == 1) | (te["T4_md_anom_target"] == 1)).astype(int)
+    te["T4_prevweek_def"] = ((te["T4_lag_missing"] == 1) | (te["T4_md_anom_prev"] == 1)).astype(int)
     te["T4"] = ((te["T4_lag_missing"] == 1) | (te["T4_md_anom"] == 1)).astype(int)
-    te["T4_run01"] = ((te["lag_1"].isna()) | (te[MD] > train[MD].quantile(0.99).values).any(axis=1)).astype(int)  # earlier definition that ignores when markdown recording starts (reported for reference)
+    te["T4_run01"] = ((te["lag_1"].isna()) | (te[MD] > train[MD].quantile(0.99).values).any(axis=1)).astype(int)  # old definition for reference
     te["any_no_T3"] = te[["T1", "T2", "T4"]].max(axis=1)
     te["any"] = te[["T1", "T2", "T3", "T4"]].max(axis=1)
     te["origin"] = origin
@@ -111,7 +128,7 @@ def main():
         df = load_dataset()
         parts = [build_rows(o, df, engine, 2.0, log) for o in C.ORIGINS]
         d = pd.concat(parts, ignore_index=True)
-        d.drop(columns=MD + MDR).to_parquet(C.RESULTS_DIR / "predictions" / "decision_review_rows.parquet", index=False)
+        d.drop(columns=MD + MDR + PMD + PMDR).to_parquet(C.RESULTS_DIR / "predictions" / "decision_review_rows.parquet", index=False)
 
         # tiers per origin
         tier_rows = []
@@ -124,7 +141,7 @@ def main():
         # binary trigger evaluation: main origin, pooled, and per origin — same rows for every rule
         def eval_block(sub, scope):
             out = []
-            for rule in ["T1", "T2", "T3", "T4", "T4_lag_missing", "T4_md_anom", "any_no_T3", "any"]:
+            for rule in ["T1", "T2", "T3", "T4", "T4_lag_missing", "T4_md_anom", "T4_md_anom_target", "T4_md_anom_prev", "T4_targetweek_def", "T4_prevweek_def", "any_no_T3", "any"]:
                 out.append(detector_stats(sub, sub[rule], rule, {"scope": scope}))
             out.append(detector_stats(sub, (sub["tier"] == "high").astype(int), "tier_only_high", {"scope": scope}))
             out.append(detector_stats(sub, sub["T4_run01"], "T4_run01_definition", {"scope": scope}))

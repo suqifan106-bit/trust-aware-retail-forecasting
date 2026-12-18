@@ -1,0 +1,4 @@
+Variant A,Variant B,Rows,Kendall tau (global ranking),Spearman rho,Top-5 Jaccard,Top-10 Jaccard,Same top-1 feature (% rows),Mean top-3 overlap (%),T3 flag rate A (%),T3 flag rate B (%),T3 flag agreement (%),Pearson r of all SHAP values
+Path-dependent,"Interventional, background 1",1000,0.86,0.96,1.0,0.82,98.1,79.4,0.2,0.1,99.9,0.993
+Path-dependent,"Interventional, background 2",1000,0.72,0.83,1.0,0.67,94.2,87.5,0.2,0.1,99.7,0.986
+"Interventional, background 1","Interventional, background 2",1000,0.74,0.85,1.0,0.82,93.7,84.0,0.1,0.1,99.8,0.992
